@@ -11,6 +11,7 @@
 //
 
 #include "MidiEventList.h"
+#include "godot_cpp/core/error_macros.hpp"
 
 #include <algorithm>
 #include <cstdlib>
@@ -96,18 +97,16 @@ const MidiEvent&  MidiEventList::operator[](int index) const {
 //
 
 MidiEvent& MidiEventList::at(int index) {
-	if (index < 0 || static_cast<size_t>(index) >= list.size()) {
-		throw std::out_of_range("Index out of bounds: " + std::to_string(index));
-	}
-	return *list[index];
+  static MidiEvent invalid_event;
+  ERR_FAIL_INDEX_V_MSG(index, list.size(), invalid_event, "MidiEventList::at() - Index out of bounds");
+  return *list[index];
 }
 
 
 const MidiEvent& MidiEventList::at(int index) const {
-	if (index < 0 || static_cast<size_t>(index) >= list.size()) {
-		throw std::out_of_range("Index out of bounds: " + std::to_string(index));
-	}
-	return *list[index];
+  static MidiEvent invalid_event;
+  ERR_FAIL_INDEX_V_MSG(index, list.size(), invalid_event, "MidiEventList::at() - Index out of bounds");
+  return *list[index];
 }
 
 

@@ -6,4 +6,5 @@
 script = ExtResource("1_ig7tw")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=528344413]
-volume_db = -15.0
+volume_db = -10.0
+playback_type = 1

@@ -224,3 +224,53 @@ cmake -B build/android-x86_64 -G "Ninja" `
 ```powershell
 cmake --build build/android-x86_64 --target install
 ```
+
+## Web
+
+### wasm32
+
+```powershell
+emsdk install 4.0.20
+emsdk activate 4.0.20
+
+```
+
+```powershell
+emcmake cmake -B build/web-wasm32 `
+  -G "Ninja" `
+  -DCMAKE_INSTALL_PREFIX="./install/web-wasm32" `
+  -Dosal=cpp11 `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DBUILD_SHARED_LIBS=OFF `
+  -DCMAKE_C_FLAGS="-pthread -fPIC" `
+  -DCMAKE_CXX_FLAGS="-pthread -fPIC" `
+  -Denable-alsa=OFF `
+  -Denable-aufile=OFF `
+  -Denable-dbus=OFF `
+  -Denable-ipv6=OFF `
+  -Denable-jack=OFF `
+  -Denable-ladspa=OFF `
+  -Denable-libinstpatch=OFF `
+  -Denable-libsndfile=OFF `
+  -Denable-midishare=OFF `
+  -Denable-opensles=OFF `
+  -Denable-oboe=OFF `
+  -Denable-network=OFF `
+  -Denable-oss=OFF `
+  -Denable-dsound=OFF `
+  -Denable-wasapi=OFF `
+  -Denable-waveout=OFF `
+  -Denable-winmidi=OFF `
+  -Denable-sdl3=OFF `
+  -Denable-pulseaudio=OFF `
+  -Denable-pipewire=OFF `
+  -Denable-readline=OFF `
+  -Denable-threads=OFF `
+  -Denable-openmp=OFF `
+  -Denable-unicode=OFF `
+  -Denable-native-dls=OFF
+```
+
+```powershell
+cmake --build build/web-wasm32 --target install
+```

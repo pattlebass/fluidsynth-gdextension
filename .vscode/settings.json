@@ -86,7 +86,7 @@
 		"build_profile.json": true,
 		"dont_touch.txt": true,
 		"LICENSE": true,
-		"README.md": true,
+		"README.md": false,
 		"SConstruct": false,
 		".gitignore": true,
 		".github": true,
@@ -94,5 +94,6 @@
 		"setup.py": false
 	},
 	"files.eol": "\n",
-	"files.insertFinalNewline": true
+	"files.insertFinalNewline": true,
+	"cmake.sourceDirectory": "D:/Projects/fluidsynth-gdextension/godot-cpp"
 }

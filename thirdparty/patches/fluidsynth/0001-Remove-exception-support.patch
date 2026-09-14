@@ -1,0 +1,39 @@
+From e16265563689c6a892bdaed875c89bed236f3ff4 Mon Sep 17 00:00:00 2001
+From: "Fabian S." <49322676+pattlebass@users.noreply.github.com>
+Date: Mon, 14 Sep 2026 14:34:11 +0300
+Subject: [PATCH 1/2] Remove exception support
+
+---
+ src/utils/fluid_sys_cpp11.cpp | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/src/utils/fluid_sys_cpp11.cpp b/src/utils/fluid_sys_cpp11.cpp
+index c7f8eb80..bb96149b 100644
+--- a/src/utils/fluid_sys_cpp11.cpp
++++ b/src/utils/fluid_sys_cpp11.cpp
+@@ -269,16 +269,15 @@ void fluid_private_set(fluid_private_t priv, void *value)
+ 
+ int fluid_stat(const char *_path, fluid_stat_buf_t *buffer)
+ {
+-    try
++    std::error_code ec;
++    std::filesystem::path path = std::filesystem::u8path(_path);
++    auto mtime = std::filesystem::last_write_time(path, ec);
++
++    if (!ec)
+     {
+-        std::filesystem::path path = std::filesystem::u8path(_path);
+-        auto mtime = std::filesystem::last_write_time(path).time_since_epoch();
+-        buffer->st_mtime = std::chrono::duration_cast<std::chrono::seconds>(mtime).count();
++        buffer->st_mtime = std::chrono::duration_cast<std::chrono::seconds>(mtime.time_since_epoch()).count();
+         return FLUID_OK;
+     }
+-    catch (...)
+-    {
+-    }
+ 
+ #else
+ 
+-- 
+2.47.1.windows.1
+

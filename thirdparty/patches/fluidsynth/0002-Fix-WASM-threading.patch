@@ -1,0 +1,30 @@
+From b797e72370238522794e08d6552c5ea39865a517 Mon Sep 17 00:00:00 2001
+From: "Fabian S." <49322676+pattlebass@users.noreply.github.com>
+Date: Mon, 14 Sep 2026 14:35:36 +0300
+Subject: [PATCH 2/2] Fix WASM threading
+
+---
+ src/utils/fluid_sys.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/utils/fluid_sys.c b/src/utils/fluid_sys.c
+index 91d24e0c..c18523b2 100644
+--- a/src/utils/fluid_sys.c
++++ b/src/utils/fluid_sys.c
+@@ -444,6 +444,13 @@ fluid_thread_self_set_prio(int prio_level)
+     }
+ }
+ 
++#elif defined(__EMSCRIPTEN__)  /*PATCH - wasm: no thread scheduling, no-op */
++
++void
++fluid_thread_self_set_prio(int prio_level)
++{
++}
++
+ #else /* POSIX stuff..  Nice POSIX..  Good POSIX. */
+ 
+ void
+-- 
+2.47.1.windows.1
+

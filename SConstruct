@@ -111,7 +111,10 @@ bundle_id_prefix = env.get(
     "bundle_id_prefix", "com.gdextension"
 )  # Ensure prefix defaults to com.gdextension
 
-env.Append(CXXFLAGS=["-fexceptions"])
+if env["platform"] == "web":
+    env.Append(CXXFLAGS=["-fno-exceptions"])
+else:
+    env.Append(CXXFLAGS=["-fexceptions"])
 
 # Append include directories to CPPPATH
 env.Append(CPPPATH=include_dirs)
@@ -143,6 +146,10 @@ if env["platform"] == "windows":
         env.Append(LIBS=["libfluidsynth-3"])
 elif env["platform"] == "android":
     env.Append(LIBS=["fluidsynth"])
+elif env["platform"] == "web":
+    env.Append(
+        LIBS=[File(os.path.join(fluidsynth_install_dir, "lib", "libfluidsynth.a"))]
+    )
 
 ## midifile
 midifile_dir = "thirdparty/midifile"
